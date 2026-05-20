@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대장동 개발사업 추진 구조 변경사 — 인터랙티브 대시보드</title>
+    
+    <!-- Google Fonts: Outfit & Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 사이드바: 단계 선택 퀵 내비게이션 -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <span class="badge badge-primary">JOURNALISM DEEP-DIVE</span>
+                <h1>대장동 개발사업<br><span class="highlight">추진 구조 변경사</span></h1>
+                <p class="subtitle">녹취록에 기록된 10단계 연대기</p>
+            </div>
+            
+            <nav class="timeline-stepper">
+                <div class="timeline-line"></div>
+                <ul id="timeline-steps-list">
+                    <!-- JavaScript에서 동적으로 타임라인 단계를 렌더링합니다 -->
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>Designed for Premium Interaction</p>
+                <span class="version">v1.2.0 • Data based on transcripts</span>
+            </div>
+        </aside>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="app-main">
+            <!-- 탑 네비게이션: 콘텐츠 뷰 모드 탭 -->
+            <header class="main-header">
+                <nav class="view-tabs">
+                    <button class="tab-btn active" data-tab="timeline-detail">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM9 9h6a.75.75 0 0 0 0-1.5H9a.75.75 0 0 0 0 1.5Z" /><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2Zm7 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" clip-rule="evenodd" /></svg>
+                        단계별 타임라인
+                    </button>
+                    <button class="tab-btn" data-tab="spc-structure">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75ZM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 0 1-1.875-1.875V8.625ZM3 14.25c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v5.625c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 0 1 3 20v-5.625Z" /></svg>
+                        지분 및 손익 배당 구조 (SPC)
+                    </button>
+                    <button class="tab-btn" data-tab="land-status">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M11.47 2.208a.75.75 0 0 1 .76 0l3 1.764a.75.75 0 0 1-.76 1.296L12 3.869 9.53 5.322a.75.75 0 0 1-.76-1.296l3-1.764ZM2.25 12c0-3.3 2.12-6.108 5.08-7.142A.75.75 0 0 1 8.22 6.22 6.002 6.002 0 0 0 3.75 12c0 2.92 2.08 5.352 4.85 5.895a.75.75 0 0 1-.29 1.472A7.502 7.502 0 0 1 2.25 12Zm11.53-8.131a.75.75 0 0 1-.76 1.296L12 4.54l-2.02.831a.75.75 0 1 1-.56-1.396l3-.829a.75.75 0 0 1 .56 1.396L12 5.213l1.78-.344ZM21.75 12c0 3.3-2.12 6.108-5.08 7.142a.75.75 0 0 1-.89-.882A6.002 6.002 0 0 0 20.25 12c0-2.92-2.08-5.352-4.85-5.895a.75.75 0 0 1 .29-1.472A7.502 7.502 0 0 1 21.75 12Zm-7.25 8.131a.75.75 0 0 1 .76-1.296L16 19.46l2.02-.831a.75.75 0 1 1 .56 1.396l-3 .829a.75.75 0 0 1-.56-1.396L16 18.787l-1.5-.344Z" /></svg>
+                        부지별 매각·분양 현황
+                    </button>
+                    <button class="tab-btn" data-tab="actors-glossary">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M11.644 3.066a1.5 1.5 0 0 1 1.712 0l7.355 5.15a1.5 1.5 0 0 1 .589 1.214v10.57a1.5 1.5 0 0 1-1.5 1.5H4.2a1.5 1.5 0 0 1-1.5-1.5V9.43a1.5 1.5 0 0 1 .59-1.214l7.354-5.15ZM12 4.79l-6.8 4.76V19.5h13.6V9.55L12 4.79ZM9.75 13.5a2.25 2.25 0 1 1 4.5 0 2.25 2.25 0 0 1-4.5 0ZM12 11.25a2.25 2.25 0 0 0-2.25 2.25v.75a3 3 0 0 0 6 0v-.75A2.25 2.25 0 0 0 12 11.25Z" /></svg>
+                        인물 및 용어 사전
+                    </button>
+                </nav>
+            </header>
+
+            <div class="main-content">
+                <!-- 탭 1: 상세 타임라인 -->
+                <section id="timeline-detail" class="tab-panel active">
+                    <!-- 3대 핵심 변곡점 배너 -->
+                    <div class="inflection-points-container">
+                        <h3>🔑 3대 핵심 변곡점 (Key Inflection Points)</h3>
+                        <div class="inflection-grid">
+                            <div class="inflection-card" onclick="app.selectStep(3)">
+                                <div class="inflection-header">
+                                    <span class="inflection-num">01</span>
+                                    <h4>금융위기와 LH 포기</h4>
+                                </div>
+                                <p>2008~2010 • LH 공영개발 포기로 민간 사업이 재개되는 결정적 단초 형성.</p>
+                                <span class="action-text">3단계 바로가기 →</span>
+                            </div>
+                            <div class="inflection-card" onclick="app.selectStep(5)">
+                                <div class="inflection-header">
+                                    <span class="inflection-num">02</span>
+                                    <h4>이강길 횡령과 남욱 라인</h4>
+                                </div>
+                                <p>2010~2013 • 부채를 안은 껍데기 회사가 명의이전과 자금 수혈을 거쳐 재편.</p>
+                                <span class="action-text">5단계 바로가기 →</span>
+                            </div>
+                            <div class="inflection-card" onclick="app.selectStep(6)">
+                                <div class="inflection-header">
+                                    <span class="inflection-num">03</span>
+                                    <h4>공영개발 전환과 SPC 확립</h4>
+                                </div>
+                                <p>2014~2015 • 성남시 주도의 설계로 우선 배당과 민간의 잔여이익 독점 구조 완성.</p>
+                                <span class="action-text">6단계 바로가기 →</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 단계 상세 카드 영역 -->
+                    <div id="dynamic-step-card" class="detail-card-viewport">
+                        <!-- JavaScript를 통해 동적 데이터가 주입됩니다 -->
+                    </div>
+                </section>
+
+                <!-- 탭 2: 지분 및 금융 구조 (SPC) -->
+                <section id="spc-structure" class="tab-panel">
+                    <div class="card panel-card">
+                        <div class="card-header">
+                            <h2>성남의뜰 SPC & 화천대유 지분/손익 분배 구조</h2>
+                            <p class="card-subtitle">8단계 (2015년~) 체제: 초고수익을 가능하게 만든 의사결정 및 자금 분할 방식</p>
+                        </div>
+                        
+                        <div class="spc-dashboard-grid">
+                            <!-- 왼쪽: SVG 인터랙티브 지분 도넛 차트 -->
+                            <div class="spc-visualizer-card">
+                                <div class="chart-container">
+                                    <svg viewBox="0 0 200 200" class="donut-chart">
+                                        <!-- 성남도시개발공사 (50.0001%) -->
+                                        <circle class="chart-segment segment-sndc" r="70" cx="100" cy="100" stroke-dasharray="220 440" stroke-dashoffset="0"></circle>
+                                        <!-- 금융단 (우선주 약 43%) -->
+                                        <circle class="chart-segment segment-banks" r="70" cx="100" cy="100" stroke-dasharray="189 440" stroke-dashoffset="-220"></circle>
+                                        <!-- 화천대유 / 보통주 (약 7%) -->
+                                        <circle class="chart-segment segment-hcdy" r="70" cx="100" cy="100" stroke-dasharray="31 440" stroke-dashoffset="-409"></circle>
+                                        
+                                        <circle class="chart-center" r="50" cx="100" cy="100"></circle>
+                                        <text x="100" y="95" class="chart-label-title">성남의뜰</text>
+                                        <text x="100" y="115" class="chart-label-value">지분 분할</text>
+                                    </svg>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item" data-group="sndc">
+                                        <span class="legend-color color-sndc"></span>
+                                        <span class="legend-name">성남도시개발공사 (50.0001%)</span>
+                                    </div>
+                                    <div class="legend-item" data-group="banks">
+                                        <span class="legend-color color-banks"></span>
+                                        <span class="legend-name">금융기관 대주단 (약 43%)</span>
+                                    </div>
+                                    <div class="legend-item" data-group="hcdy">
+                                        <span class="legend-color color-hcdy"></span>
+                                        <span class="legend-name">화천대유 & SK증권 (7%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 오른쪽: 지분 상세 및 리스크 대조 카드 -->
+                            <div class="spc-details-card">
+                                <div id="spc-group-detail-box" class="spc-info-box">
+                                    <div class="info-box-placeholder">
+                                        <h3>💡 지분 요소를 클릭해 보세요</h3>
+                                        <p>왼쪽 차트의 범례 또는 세그먼트를 선택하시면 각 주체의 지분 종류, 확보 금액, 그리고 권리와 리스크 분배 상태를 상세히 조회할 수 있습니다.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="spc-critical-note warning-box">
+                                    <h4>⚠️ 핵심 비대칭 구조의 작동 원리</h4>
+                                    <p>성남시는 안전하게 <strong>확정 배당금 3,700억 원</strong>을 1종 우선주 형태로 선점했으나, <strong>"초과 배당금에 대한 권리"</strong>를 제한했습니다. 이에 따라 리스크를 짊어진다는 명분 하에 단 7%의 보통주 지분을 소유한 화천대유 및 천화동인(SK증권 신탁 포함) 측이 수천억 원 규모의 잔여 개발이익을 독점하게 되었습니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 탭 3: 부지별 분양 현황 -->
+                <section id="land-status" class="tab-panel">
+                    <div class="card panel-card">
+                        <div class="card-header">
+                            <h2>대장동 개발 부지(블록)별 매각 및 분양 현황</h2>
+                            <p class="card-subtitle">10단계 (분양·매각 단계): 화천대유가 확보한 주요 필지들의 처분 방식 및 수익 구조</p>
+                        </div>
+                        
+                        <div class="land-grid-container">
+                            <div class="land-cards-grid" id="land-lots-list">
+                                <!-- JavaScript를 통해 동적 부지 카드가 렌더링됩니다 -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 탭 4: 인물 및 용어 사전 -->
+                <section id="actors-glossary" class="tab-panel">
+                    <div class="glossary-dashboard">
+                        <!-- 인물 목록 -->
+                        <div class="card panel-card">
+                            <div class="card-header">
+                                <h2>👥 주요 핵심 인물 (Key Actors)</h2>
+                                <p class="card-subtitle">사건의 변곡점마다 의사결정을 주도했거나 자금을 연결한 주체들</p>
+                            </div>
+                            <div class="actors-grid" id="actors-profile-list">
+                                <!-- JavaScript에서 렌더링 -->
+                            </div>
+                        </div>
+
+                        <!-- 용어 사전 -->
+                        <div class="card panel-card">
+                            <div class="card-header">
+                                <h2>📖 핵심 법률 & 금융 용어 해설</h2>
+                                <p class="card-subtitle">대장동 개발 아키텍처를 이해하는 데 핵심적인 금융·법률 메커니즘</p>
+                            </div>
+                            <div class="glossary-grid" id="glossary-terms-list">
+                                <!-- JavaScript에서 렌더링 -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script 파일들 로드 -->
+    <script src="app.js"></script>
+</body>
+</html>
